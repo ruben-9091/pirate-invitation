@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Envelope } from '../components/Envelope'
 import { OceanBackground } from '../components/OceanBackground'
-import { PirateBackground } from '../components/PirateBackground'
 import type { EnvelopeState } from '../components/WaxSeal'
 import { Layer3Details } from '../layers/Layer3Details'
 import { Layer4Form } from '../layers/Layer4Form'
@@ -89,9 +88,6 @@ export function Invitation() {
 
   const isSealed = step === 'sealed'
 
-  // El sobre conserva el mar azul noche; a partir de los detalles entra el océano azul agua.
-  const isOcean = step === 'details' || step === 'form' || step === 'confirmed'
-
   const statusText =
     step === 'opening'
       ? 'El sello se rompe y la carta se abre.'
@@ -100,9 +96,8 @@ export function Invitation() {
         : ''
 
   return (
-    <div className={`app-shell${isOcean ? ' app-shell--ocean' : ''}`}>
-      <PirateBackground />
-      <OceanBackground active={isOcean} />
+    <div className="app-shell">
+      <OceanBackground />
 
       <main className="invitation">
         {step === 'details' ? (

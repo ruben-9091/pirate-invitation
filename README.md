@@ -16,7 +16,7 @@ Además incluye un panel de administración en `/admin` con la lista de confirma
 - [React Router](https://reactrouter.com/) para las rutas `/` y `/admin`
 - [Supabase](https://supabase.com/) (Postgres + Auth + Realtime) como base de datos
 - CSS puro con animaciones y variables de diseño
-- Fondo de océano animado con WebGL2 ([GradientWaves de React Bits](https://reactbits.dev/), adaptado a TypeScript) en las capas de detalles, formulario y confirmación; el sobre conserva el mar CSS original
+- Fondo de océano animado con WebGL2 ([GradientWaves de React Bits](https://reactbits.dev/), adaptado a TypeScript) en toda la invitación, incluido el sobre; el panel `/admin` conserva el mar CSS original
 
 ## Puesta en marcha
 

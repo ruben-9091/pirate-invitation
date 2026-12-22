@@ -2,9 +2,9 @@ import GradientWaves from './GradientWaves'
 import './OceanBackground.css'
 
 /**
- * Fondo de océano azul agua para las capas de detalles, formulario y
- * confirmación. Se monta desde el principio en pausa y solo se muestra y
- * anima cuando `active` es true, para que el primer fotograma no dé tirones.
+ * Fondo de océano azul agua para toda la invitación (sobre, carta, detalles,
+ * formulario y confirmación). Si el navegador no soporta WebGL2, GradientWaves
+ * no pinta nada y queda el degradado teal de respaldo.
  */
 
 function isMobileViewport(): boolean {
@@ -12,16 +12,11 @@ function isMobileViewport(): boolean {
   return window.matchMedia('(max-width: 767px), (pointer: coarse)').matches
 }
 
-interface OceanBackgroundProps {
-  /** Muestra el océano y anima las olas; si es false queda oculto y en pausa. */
-  active: boolean
-}
-
 const IS_MOBILE = isMobileViewport()
 
-export function OceanBackground({ active }: OceanBackgroundProps) {
+export function OceanBackground() {
   return (
-    <div className={`ocean${active ? ' ocean--visible' : ''}`} aria-hidden="true">
+    <div className="ocean" aria-hidden="true">
       <div className="ocean__waves">
         <GradientWaves
           horizonColor="#2B8FA3"
@@ -40,7 +35,6 @@ export function OceanBackground({ active }: OceanBackgroundProps) {
           mouseStrength={0.5}
           mouseInteraction={!IS_MOBILE}
           swellOnClick={false}
-          paused={!active}
         />
       </div>
       <div className="ocean__veil" />
