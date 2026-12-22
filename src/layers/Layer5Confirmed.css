@@ -18,12 +18,12 @@
   aspect-ratio: 1;
   margin-bottom: 0.85rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 28%, #c13d36 0%, #982320 52%, #611211 100%);
+  background: radial-gradient(circle at 36% 28%, #b57a3a 0%, #965d2a 52%, #6a3e1a 100%);
   box-shadow:
-    0 8px 14px -6px rgba(60, 10, 10, 0.55),
-    inset 0 0 0 1px rgba(60, 10, 10, 0.5),
+    0 8px 14px -6px rgba(40, 22, 6, 0.55),
+    inset 0 0 0 1px rgba(48, 26, 8, 0.5),
     inset 0 0 0 4px rgba(255, 255, 255, 0.06),
-    0 0 0 3px rgba(143, 29, 28, 0.14);
+    0 0 0 3px rgba(133, 84, 38, 0.18);
   color: #f9ebd0;
 }
 

@@ -20,12 +20,21 @@
   --ink-soft: #5a3d24;
   --line: rgba(160, 122, 62, 0.62);
 
-  /* Lacre */
-  --seal-400: #b3312c;
-  --seal-500: #9a2321;
-  --seal-600: #8f1d1c;
-  --seal-700: #6d1414;
-  --seal-900: #4e0e0e;
+  /* Bronce cálido (paleta del botón, acentos y lacre) */
+  --bronze-300: #d8b37e;
+  --bronze-400: #bd8a52;
+  --bronze-500: #a36d37;
+  --bronze-600: #95602c;
+  --bronze-700: #855426;
+  --bronze-800: #6e431d;
+  --bronze-900: #4a2b12;
+
+  /* Lacre: alias de bronce para sellos, acentos y estados */
+  --seal-400: var(--bronze-400);
+  --seal-500: var(--bronze-500);
+  --seal-600: var(--bronze-600);
+  --seal-700: var(--bronze-800);
+  --seal-900: var(--bronze-900);
 
   --font-display: 'Pirata One', 'Georgia', 'Times New Roman', serif;
   --font-body: 'IM Fell English', 'Georgia', 'Times New Roman', serif;
@@ -90,7 +99,7 @@ svg {
   outline-offset: 3px;
 }
 
-/* Botón principal: lacre rojo con tipografía pirata */
+/* Botón principal: bronce cálido con tipografía pirata */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -100,11 +109,11 @@ svg {
   padding: 0.72rem 1rem 0.58rem;
   border: 0;
   border-radius: 9px;
-  background: linear-gradient(180deg, #a52724 0%, #8f1d1c 55%, #7b1616 100%);
+  background: linear-gradient(180deg, #95602c 0%, #855426 55%, #71431c 100%);
   box-shadow:
-    0 10px 18px -8px rgba(70, 10, 10, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 0 0 1px rgba(60, 8, 8, 0.55);
+    0 10px 18px -8px rgba(54, 30, 8, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(58, 34, 12, 0.55);
   color: #fbf0d8;
   font-family: var(--font-display);
   font-weight: 400;

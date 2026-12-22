@@ -16,13 +16,13 @@ export function SealFace({ gradientId }: SealFaceProps) {
     <svg className="seal-face" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id={gradientId} cx="36%" cy="28%" r="82%">
-          <stop offset="0" stopColor="#c13d36" />
-          <stop offset="0.5" stopColor="#982320" />
-          <stop offset="1" stopColor="#611211" />
+          <stop offset="0" stopColor="#b57a3a" />
+          <stop offset="0.5" stopColor="#965d2a" />
+          <stop offset="1" stopColor="#6a3e1a" />
         </radialGradient>
       </defs>
       <path d={WAX_BLOB} fill={`url(#${gradientId})`} />
-      <circle cx="50" cy="50" r="37.4" fill="none" stroke="#4d0d0d" strokeOpacity="0.4" strokeWidth="1.2" />
+      <circle cx="50" cy="50" r="37.4" fill="none" stroke="#3f2410" strokeOpacity="0.4" strokeWidth="1.2" />
       <circle cx="50" cy="50" r="34.2" fill="none" stroke="#f3e2bd" strokeOpacity="0.3" strokeWidth="1.2" />
       <image
         className="seal-face__art"

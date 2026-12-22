@@ -1,7 +1,7 @@
 .emblem {
   --emblem-ink: #f7ead0;
-  --emblem-cut: #8a1c1b;
-  --emblem-hole: #731615;
+  --emblem-cut: #855426;
+  --emblem-hole: #6e431d;
 
   color: var(--emblem-ink);
   overflow: visible;
