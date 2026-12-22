@@ -1,0 +1,72 @@
+import type { SVGProps } from 'react'
+
+type IconProps = SVGProps<SVGSVGElement>
+
+function IconBase({ children, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      {children}
+    </svg>
+  )
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.4" />
+      <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+    </IconBase>
+  )
+}
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="8.6" />
+      <path d="M12 7.4V12l3.1 1.9" />
+    </IconBase>
+  )
+}
+
+export function PinIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 21.2s6.6-5.8 6.6-11.2a6.6 6.6 0 1 0-13.2 0c0 5.4 6.6 11.2 6.6 11.2Z" />
+      <circle cx="12" cy="9.9" r="2.3" />
+    </IconBase>
+  )
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <IconBase strokeWidth={2.6} {...props}>
+      <path d="M5 12.6l4.6 4.6L19 7.4" />
+    </IconBase>
+  )
+}
+
+export function MinusIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M5.5 12h13" />
+    </IconBase>
+  )
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 5.5v13M5.5 12h13" />
+    </IconBase>
+  )
+}

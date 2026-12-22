@@ -112,12 +112,6 @@
   opacity: 0;
 }
 
-.seal-face {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
 .wax-seal__spark {
   position: absolute;
   top: 50%;

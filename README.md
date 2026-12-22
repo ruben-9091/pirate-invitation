@@ -31,13 +31,17 @@ npm run lint    # ESLint
 npm run preview # sirve la build de producción
 ```
 
+## Personalizar la invitación
+
+Todos los datos de la fiesta (nombre del capitán, edad, fecha, hora, lugar y fecha real para el calendario) están en [`src/config/event.ts`](src/config/event.ts). Ahora mismo contiene los placeholders del diseño (`[NOMBRE]`, `[EDAD]`, `[FECHA]`, `[HORA]`, `[LUGAR]`).
+
 ## Estado del proyecto
 
 | Fase | Contenido | Estado |
 | ---- | --------- | ------ |
 | 0 | Repositorio base y limpieza de la plantilla | ✅ |
 | 1 | Capas 1 y 2: sobre, sello y apertura | ✅ |
-| 2 | Capa 3: detalles de la invitación | ⏳ |
+| 2 | Capa 3: detalles de la invitación | ✅ |
 | 3 | Capas 4 y 5: cuestionario y confirmación | ⏳ |
 | 4 | Supabase y panel de administración | ⏳ |
 | 5 | Pulido, accesibilidad y publicación | ⏳ |

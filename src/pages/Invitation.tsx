@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Envelope } from '../components/Envelope'
 import { PirateBackground } from '../components/PirateBackground'
 import type { EnvelopeState } from '../components/WaxSeal'
-import { Layer3Placeholder } from '../layers/Layer3Placeholder'
+import { Layer3Details } from '../layers/Layer3Details'
+import { Layer4Placeholder } from '../layers/Layer4Placeholder'
 import './Invitation.css'
 
-type Step = 'sealed' | 'opening' | 'letter' | 'details'
+type Step = 'sealed' | 'opening' | 'letter' | 'details' | 'form'
 
 /** Duración de la secuencia: sello roto + solapa + carta subiendo. */
 const OPENING_MS = 1650
@@ -22,6 +23,15 @@ export function Invitation() {
     },
     [],
   )
+
+  // Al cambiar de capa, el foco pasa al título de la nueva tarjeta.
+  useEffect(() => {
+    if (step === 'details' || step === 'form') {
+      const heading = document.querySelector<HTMLElement>('.invitation h2')
+      heading?.focus({ preventScroll: true })
+      window.scrollTo({ top: 0 })
+    }
+  }, [step])
 
   const handleBreakSeal = useCallback(() => {
     if (timerRef.current !== null) return
@@ -41,8 +51,12 @@ export function Invitation() {
     setStep('details')
   }, [])
 
-  const handleBackToLetter = useCallback(() => {
-    setStep('letter')
+  const handleConfirm = useCallback(() => {
+    setStep('form')
+  }, [])
+
+  const handleBackToDetails = useCallback(() => {
+    setStep('details')
   }, [])
 
   const envelopeState: EnvelopeState =
@@ -63,7 +77,9 @@ export function Invitation() {
 
       <main className="invitation">
         {step === 'details' ? (
-          <Layer3Placeholder onBack={handleBackToLetter} />
+          <Layer3Details onConfirm={handleConfirm} />
+        ) : step === 'form' ? (
+          <Layer4Placeholder onBack={handleBackToDetails} />
         ) : (
           <section className="scene" aria-label="Invitación pirata">
             <header className="scene__header">

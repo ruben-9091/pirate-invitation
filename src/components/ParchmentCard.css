@@ -40,6 +40,10 @@
   text-wrap: balance;
 }
 
+.parchment__title:focus {
+  outline: none;
+}
+
 .parchment__accent {
   margin-top: 0.4rem;
   font-family: var(--font-display);
