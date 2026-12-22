@@ -47,6 +47,15 @@ export function PinIcon(props: IconProps) {
   )
 }
 
+export function AnchorIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="5.2" r="2.1" />
+      <path d="M12 7.3V21M8.2 11.2h7.6M4.6 14.4c0 3.8 3.1 6.2 7.4 6.4 4.3-.2 7.4-2.6 7.4-6.4" />
+    </IconBase>
+  )
+}
+
 export function CheckIcon(props: IconProps) {
   return (
     <IconBase strokeWidth={2.6} {...props}>

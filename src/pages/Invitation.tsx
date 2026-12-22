@@ -3,16 +3,27 @@ import { Envelope } from '../components/Envelope'
 import { PirateBackground } from '../components/PirateBackground'
 import type { EnvelopeState } from '../components/WaxSeal'
 import { Layer3Details } from '../layers/Layer3Details'
-import { Layer4Placeholder } from '../layers/Layer4Placeholder'
+import { Layer4Form } from '../layers/Layer4Form'
+import { Layer5Confirmed } from '../layers/Layer5Confirmed'
+import {
+  getStoredConfirmation,
+  submitRsvp,
+  type RsvpInput,
+  type RsvpRecord,
+} from '../lib/rsvp'
 import './Invitation.css'
 
-type Step = 'sealed' | 'opening' | 'letter' | 'details' | 'form'
+type Step = 'sealed' | 'opening' | 'letter' | 'details' | 'form' | 'confirmed'
 
 /** Duración de la secuencia: sello roto + solapa + carta subiendo. */
 const OPENING_MS = 1650
 
 export function Invitation() {
-  const [step, setStep] = useState<Step>('sealed')
+  // Si este navegador ya respondió, se retoma la invitación en la pantalla de confirmación.
+  const [confirmation, setConfirmation] = useState<RsvpRecord | null>(() =>
+    getStoredConfirmation(),
+  )
+  const [step, setStep] = useState<Step>(() => (confirmation ? 'confirmed' : 'sealed'))
   const timerRef = useRef<number | null>(null)
 
   useEffect(
@@ -24,9 +35,9 @@ export function Invitation() {
     [],
   )
 
-  // Al cambiar de capa, el foco pasa al título de la nueva tarjeta.
+  // Al cambiar a una capa con tarjeta, el foco pasa a su título y se vuelve arriba.
   useEffect(() => {
-    if (step === 'details' || step === 'form') {
+    if (step === 'details' || step === 'form' || step === 'confirmed') {
       const heading = document.querySelector<HTMLElement>('.invitation h2')
       heading?.focus({ preventScroll: true })
       window.scrollTo({ top: 0 })
@@ -52,12 +63,25 @@ export function Invitation() {
   }, [])
 
   const handleConfirm = useCallback(() => {
-    setStep('form')
-  }, [])
+    setStep(confirmation ? 'confirmed' : 'form')
+  }, [confirmation])
 
   const handleBackToDetails = useCallback(() => {
     setStep('details')
   }, [])
+
+  const handleEdit = useCallback(() => {
+    setStep('form')
+  }, [])
+
+  const handleSubmit = useCallback(
+    async (input: RsvpInput) => {
+      const record = await submitRsvp(input, confirmation)
+      setConfirmation(record)
+      setStep('confirmed')
+    },
+    [confirmation],
+  )
 
   const envelopeState: EnvelopeState =
     step === 'sealed' ? 'closed' : step === 'opening' ? 'opening' : 'open'
@@ -77,9 +101,19 @@ export function Invitation() {
 
       <main className="invitation">
         {step === 'details' ? (
-          <Layer3Details onConfirm={handleConfirm} />
+          <Layer3Details confirmed={confirmation !== null} onConfirm={handleConfirm} />
         ) : step === 'form' ? (
-          <Layer4Placeholder onBack={handleBackToDetails} />
+          <Layer4Form
+            initial={confirmation}
+            onBack={handleBackToDetails}
+            onSubmit={handleSubmit}
+          />
+        ) : step === 'confirmed' && confirmation ? (
+          <Layer5Confirmed
+            record={confirmation}
+            onBackToLetter={handleBackToDetails}
+            onEdit={handleEdit}
+          />
         ) : (
           <section className="scene" aria-label="Invitación pirata">
             <header className="scene__header">

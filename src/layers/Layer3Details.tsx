@@ -5,6 +5,8 @@ import { SealFace } from '../components/SealFace'
 import './Layer3Details.css'
 
 interface Layer3DetailsProps {
+  /** Si el invitado ya respondió, el botón lleva a su confirmación. */
+  confirmed: boolean
   onConfirm: () => void
 }
 
@@ -15,7 +17,7 @@ const DETAILS = [
 ]
 
 /** Capa 3: la carta desplegada con los detalles de la fiesta y el botón para confirmar. */
-export function Layer3Details({ onConfirm }: Layer3DetailsProps) {
+export function Layer3Details({ confirmed, onConfirm }: Layer3DetailsProps) {
   return (
     <div className="layer-details">
       <ParchmentCard className="layer-details__card" labelledBy="layer-details-title">
@@ -63,7 +65,7 @@ export function Layer3Details({ onConfirm }: Layer3DetailsProps) {
           className="btn-primary layer-details__cta"
           onClick={onConfirm}
         >
-          Confirmar asistencia
+          {confirmed ? 'Ver mi confirmación' : 'Confirmar asistencia'}
         </button>
       </ParchmentCard>
     </div>
