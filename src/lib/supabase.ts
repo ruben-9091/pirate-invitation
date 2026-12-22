@@ -6,7 +6,14 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
  * Si no hay credenciales (no existe `.env.local` o las variables están vacías)
  * `supabase` es `null` y toda la app funciona en modo local con localStorage.
  */
-const url = import.meta.env.VITE_SUPABASE_URL?.trim()
+function normalizeSupabaseUrl(raw: string | undefined): string {
+  return (raw ?? '')
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/\/rest\/v1$/i, '')
+}
+
+const url = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL)
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
 export const supabase: SupabaseClient | null =

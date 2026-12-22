@@ -295,6 +295,18 @@ function LoginCard() {
         setError('Correo o contraseña incorrectos.')
       } else if (message.includes('email not confirmed')) {
         setError('Tu cuenta aún no está confirmada. Actívala desde el panel de Supabase.')
+      } else if (
+        message.includes('email logins are disabled') ||
+        message.includes('email_provider_disabled') ||
+        signInError.code === 'email_provider_disabled'
+      ) {
+        setError(
+          'El acceso con correo está desactivado en Supabase. Actívalo en Authentication → Sign In / Providers → Email.',
+        )
+      } else if (message.includes('invalid api key')) {
+        setError('La clave de Supabase no es válida. Revisa VITE_SUPABASE_ANON_KEY en .env.local.')
+      } else if (message.includes('failed to fetch') || message.includes('networkerror')) {
+        setError('No se ha podido conectar con Supabase. Revisa tu conexión y la URL del proyecto.')
       } else {
         setError('No se ha podido iniciar sesión. Inténtalo de nuevo en unos instantes.')
       }

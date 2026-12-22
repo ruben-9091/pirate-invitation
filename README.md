@@ -44,7 +44,7 @@ El plan gratuito de Supabase es más que suficiente. Pasos, una sola vez:
 
 1. **Crear el proyecto** en [supabase.com](https://supabase.com/) (región europea, por ejemplo Frankfurt).
 2. **Crear la base de datos**: en el proyecto, abre *SQL Editor → New query*, pega todo el contenido de [`supabase/schema.sql`](supabase/schema.sql) y pulsa *Run*. El script se puede repetir sin miedo.
-3. **Cerrar el registro público**: en *Authentication → Sign In / Providers → Email*, desactiva **Allow new users to sign up**. El panel es solo para el capitán; nadie más debe poder crearse una cuenta.
+3. **Activar el acceso con correo y cerrar el registro público**: en *Authentication → Sign In / Providers → Email*, deja activado **Enable Email provider** y desactiva **Allow new users to sign up**. El panel es solo para el capitán; nadie más debe poder crearse una cuenta.
 4. **Crear tu usuario de administración**: en *Authentication → Users → Add user → Create new user*, pon tu correo y una contraseña, y marca **Auto Confirm User**.
 5. **Copiar las credenciales**: en *Project Settings → API*, copia la **Project URL** y la clave **anon public**.
 6. **Configurar la app**: copia `.env.example` a `.env.local` y rellena las dos variables:
@@ -53,6 +53,8 @@ El plan gratuito de Supabase es más que suficiente. Pasos, una sola vez:
    VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
    VITE_SUPABASE_ANON_KEY=tu-clave-anon-publica
    ```
+
+   La URL es solo la del proyecto (`https://<ref>.supabase.co`), **sin** `/rest/v1/` al final.
 
 7. **Reiniciar** `npm run dev` (o volver a desplegar). En `/admin` aparecerá el formulario de acceso y las respuestas llegarán en tiempo real.
 
