@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'La Pirata';
+  src: url('/fonts/la-pirata/LaPirata-Bold.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Mar */
   --navy-950: #071625;
@@ -27,7 +35,7 @@
   --seal-700: #6d1414;
   --seal-900: #4e0e0e;
 
-  --font-display: 'Pirata One', 'Georgia', 'Times New Roman', serif;
+  --font-display: 'La Pirata', 'Georgia', 'Times New Roman', serif;
   --font-body: 'IM Fell English', 'Georgia', 'Times New Roman', serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
