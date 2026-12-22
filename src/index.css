@@ -1,0 +1,65 @@
+:root {
+  --navy-900: #0a1a2b;
+  --navy-800: #0d2033;
+  --navy-700: #10273d;
+  --cream: #f6e8cd;
+  --gold: #e6c477;
+  --parchment: #f5e4bf;
+  --ink: #3a2415;
+  --seal: #8f1d1c;
+
+  --font-display: 'Pirata One', 'Georgia', serif;
+  --font-body: 'IM Fell English', 'Georgia', 'Times New Roman', serif;
+
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--cream);
+  background-color: var(--navy-800);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100svh;
+  background-color: var(--navy-800);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
