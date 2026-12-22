@@ -64,6 +64,40 @@ export function CheckIcon(props: IconProps) {
   )
 }
 
+export function RefreshIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
+      <path d="M19.5 4.6v4.6h-4.6" />
+    </IconBase>
+  )
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 4v11M7.6 10.8 12 15.2l4.4-4.4M4.8 19.5h14.4" />
+    </IconBase>
+  )
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <path d="M4.5 7h15M9.6 7V4.8h4.8V7M6.6 7l.9 12.2h9l.9-12.2M10.2 10.6v5.6M13.8 10.6v5.6" />
+    </IconBase>
+  )
+}
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="10.8" cy="10.8" r="6.3" />
+      <path d="M15.4 15.4 20 20" />
+    </IconBase>
+  )
+}
+
 export function MinusIcon(props: IconProps) {
   return (
     <IconBase {...props}>

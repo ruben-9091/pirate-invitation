@@ -8,14 +8,13 @@ Carta de invitación a un cumpleaños, interactiva y pensada para el móvil. Se 
 4. **Cuestionario** — nombre, asistencia, acompañantes y alergias o recado; al enviar, quedas registrado.
 5. **Confirmación** — «¡Tripulación confirmada!» con resumen y botón para añadir al calendario.
 
-Además incluye un panel de administración en `/admin` con la lista de confirmados, totales y exportación a CSV.
-
-Mientras no hay base de datos configurada, las respuestas se guardan en el propio navegador (modo local), de modo que la invitación completa se puede probar sin conexión a ningún servicio. Si un invitado vuelve a abrir la invitación en el mismo navegador, retoma directamente su confirmación y puede modificarla.
+Además incluye un panel de administración en `/admin` con la lista de confirmados y ausentes, totales, búsqueda, exportación a CSV y borrado de respuestas.
 
 ## Tecnologías
 
 - [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/)
-- [Supabase](https://supabase.com/) como base de datos (fase 4)
+- [React Router](https://reactrouter.com/) para las rutas `/` y `/admin`
+- [Supabase](https://supabase.com/) (Postgres + Auth + Realtime) como base de datos
 - CSS puro con animaciones y variables de diseño
 
 ## Puesta en marcha
@@ -33,9 +32,52 @@ npm run lint    # ESLint
 npm run preview # sirve la build de producción
 ```
 
+Sin configurar Supabase, la app funciona en **modo local**: las respuestas se guardan en el navegador (localStorage). Así se puede probar la invitación completa y el panel `/admin` sin crear ninguna cuenta.
+
 ## Personalizar la invitación
 
 Todos los datos de la fiesta (nombre del capitán, edad, fecha, hora, lugar y fecha real para el calendario) están en [`src/config/event.ts`](src/config/event.ts). Ahora mismo contiene los placeholders del diseño (`[NOMBRE]`, `[EDAD]`, `[FECHA]`, `[HORA]`, `[LUGAR]`).
+
+## Conectar Supabase (recibir las respuestas de verdad)
+
+El plan gratuito de Supabase es más que suficiente. Pasos, una sola vez:
+
+1. **Crear el proyecto** en [supabase.com](https://supabase.com/) (región europea, por ejemplo Frankfurt).
+2. **Crear la base de datos**: en el proyecto, abre *SQL Editor → New query*, pega todo el contenido de [`supabase/schema.sql`](supabase/schema.sql) y pulsa *Run*. El script se puede repetir sin miedo.
+3. **Cerrar el registro público**: en *Authentication → Sign In / Providers → Email*, desactiva **Allow new users to sign up**. El panel es solo para el capitán; nadie más debe poder crearse una cuenta.
+4. **Crear tu usuario de administración**: en *Authentication → Users → Add user → Create new user*, pon tu correo y una contraseña, y marca **Auto Confirm User**.
+5. **Copiar las credenciales**: en *Project Settings → API*, copia la **Project URL** y la clave **anon public**.
+6. **Configurar la app**: copia `.env.example` a `.env.local` y rellena las dos variables:
+
+   ```bash
+   VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+   VITE_SUPABASE_ANON_KEY=tu-clave-anon-publica
+   ```
+
+7. **Reiniciar** `npm run dev` (o volver a desplegar). En `/admin` aparecerá el formulario de acceso y las respuestas llegarán en tiempo real.
+
+> La clave `anon` es pública a propósito: no da acceso a leer ni borrar respuestas. Los invitados solo pueden crear o modificar su propia respuesta a través de dos funciones del esquema (`create_rsvp` / `update_rsvp`), y para modificar necesitan el `edit_token` secreto que reciben al confirmar. El panel exige sesión de administrador para listar y borrar.
+
+### Cómo funciona el esquema
+
+- Tabla `public.rsvps`: `id`, `edit_token`, `name`, `attending`, `companions_count`, `companion_names`, `notes`, `created_at`, `updated_at`.
+- RLS activado: `anon` no tiene permisos sobre la tabla; `authenticated` solo puede leer (sin `edit_token`) y borrar.
+- `create_rsvp(...)` y `update_rsvp(...)`: funciones `SECURITY DEFINER` que validan y limpian los datos y devuelven la fila creada/editada.
+- La tabla está añadida a la publicación `supabase_realtime` para que el panel se actualice al instante. Si el tiempo real no estuviera disponible, el panel también recarga con el botón *Actualizar* y al volver a la pestaña.
+
+### Probar el panel en modo local
+
+Sin `.env.local`, abre `http://localhost:5173/admin`: verás las mismas funciones (totales, filtros, búsqueda, CSV, borrado) alimentadas por las respuestas guardadas en ese navegador. Si confirmas una invitación en otra pestaña, el panel se actualiza solo.
+
+## Panel de administración (`/admin`)
+
+- Acceso con correo y contraseña (Supabase Auth) cuando hay backend; en modo local entra directamente.
+- Totales: confirmados (grupos), personas en total contando acompañantes y respuestas de «no asisto».
+- Filtros *Todas / Sí / No* y buscador por nombre o acompañante (sin distinguir mayúsculas ni acentos).
+- Lista de respuestas con acompañantes, alergias o recado y fecha de envío.
+- **Exportar CSV** de todas las respuestas (UTF-8 con BOM y separador `;`, se abre directamente en Excel; las celdas que empiezan por `=`, `+`, `-` o `@` se neutralizan).
+- Borrado de una respuesta con confirmación en línea.
+- Tiempo real con Supabase Realtime y actualización al volver a la pestaña.
 
 ## Estado del proyecto
 
@@ -45,7 +87,7 @@ Todos los datos de la fiesta (nombre del capitán, edad, fecha, hora, lugar y fe
 | 1 | Capas 1 y 2: sobre, sello y apertura | ✅ |
 | 2 | Capa 3: detalles de la invitación | ✅ |
 | 3 | Capas 4 y 5: cuestionario y confirmación | ✅ |
-| 4 | Supabase y panel de administración | ⏳ |
+| 4 | Supabase y panel de administración | ✅ |
 | 5 | Pulido, accesibilidad y publicación | ⏳ |
 
 ## Estructura
@@ -56,15 +98,15 @@ src/
   components/           Piezas reutilizables: fondo marino, sobre, sello de cera, pergamino, emblema, iconos
   config/event.ts       Datos de la fiesta (único archivo a editar para personalizar)
   layers/               Pantallas de cada capa de la invitación
-  lib/                  Lógica: confirmaciones (rsvp.ts) y enlace de calendario (calendar.ts)
-  pages/                Página de la invitación y su máquina de estados
+  lib/                  Lógica: confirmaciones (rsvp.ts), Supabase (supabase.ts) y calendario (calendar.ts)
+  pages/                Invitación (/), panel de administración (/admin) y sus estilos
   index.css             Paleta, tipografías y estilos base
-supabase/               Esquema SQL de la base de datos (fase 4)
+supabase/schema.sql     Tabla, seguridad y funciones de la base de datos
 ```
 
 ## Variables de entorno
 
-A partir de la fase 4 la app usa Supabase. Copia `.env.example` a `.env.local` y rellena tus credenciales. Los archivos `.env.local` nunca se suben al repositorio.
+Copia `.env.example` a `.env.local` y rellena `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. Los archivos `.env.local` nunca se suben al repositorio; si no existen, la app usa el modo local.
 
 ## Licencia
 
