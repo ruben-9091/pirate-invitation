@@ -6,6 +6,19 @@
   background: linear-gradient(180deg, #0b1d30 0%, #0e2236 46%, #0a1b2c 100%);
 }
 
+/* El mar del sobre se desvanece cuando entra el océano azul agua. */
+.app-shell .sea {
+  transition: opacity 0.7s ease;
+}
+
+.app-shell--ocean .sea {
+  opacity: 0;
+}
+
+.app-shell--ocean .sea__wave {
+  animation-play-state: paused;
+}
+
 .invitation {
   position: relative;
   z-index: 1;

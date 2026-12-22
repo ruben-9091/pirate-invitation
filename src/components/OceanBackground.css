@@ -1,0 +1,35 @@
+.ocean {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(170, 240, 235, 0.2) 0%, rgba(170, 240, 235, 0) 60%),
+    linear-gradient(180deg, #16556a 0%, #0f3f52 46%, #0a2836 100%);
+  transition: opacity 0.7s ease;
+}
+
+.ocean--visible {
+  opacity: 1;
+}
+
+.ocean__waves {
+  position: absolute;
+  inset: 0;
+}
+
+.ocean__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 50% at 50% 0%, rgba(6, 26, 38, 0.32) 0%, rgba(6, 26, 38, 0) 70%),
+    linear-gradient(
+      180deg,
+      rgba(6, 26, 38, 0.16) 0%,
+      rgba(6, 26, 38, 0) 35%,
+      rgba(6, 26, 38, 0.24) 100%
+    );
+}

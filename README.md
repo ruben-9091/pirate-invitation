@@ -16,6 +16,7 @@ Además incluye un panel de administración en `/admin` con la lista de confirma
 - [React Router](https://reactrouter.com/) para las rutas `/` y `/admin`
 - [Supabase](https://supabase.com/) (Postgres + Auth + Realtime) como base de datos
 - CSS puro con animaciones y variables de diseño
+- Fondo de océano animado con WebGL2 ([GradientWaves de React Bits](https://reactbits.dev/), adaptado a TypeScript) en las capas de detalles, formulario y confirmación; el sobre conserva el mar CSS original
 
 ## Puesta en marcha
 
@@ -97,7 +98,7 @@ Sin `.env.local`, abre `http://localhost:5173/admin`: verás las mismas funcione
 ```text
 public/                 Recursos estáticos (favicon)
 src/
-  components/           Piezas reutilizables: fondo marino, sobre, sello de cera, pergamino, emblema, iconos
+  components/           Piezas reutilizables: mar del sobre, océano WebGL (GradientWaves/OceanBackground), sobre, sello, pergamino, emblema, iconos
   config/event.ts       Datos de la fiesta (único archivo a editar para personalizar)
   layers/               Pantallas de cada capa de la invitación
   lib/                  Lógica: confirmaciones (rsvp.ts), Supabase (supabase.ts) y calendario (calendar.ts)
