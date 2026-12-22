@@ -98,7 +98,7 @@ export function Layer4Form({ initial, onBack, onSubmit }: Layer4FormProps) {
 
   return (
     <div className="layer-rsvp">
-      <ParchmentCard className="layer-rsvp__card" labelledBy="layer-rsvp-title">
+      <ParchmentCard className="layer-rsvp__card" labelledBy="layer-rsvp-title" surface="map">
         <p className="parchment__eyebrow">Responde, marinero</p>
         <h2 id="layer-rsvp-title" className="parchment__title layer-rsvp__title" tabIndex={-1}>
           ¿Subes a bordo?

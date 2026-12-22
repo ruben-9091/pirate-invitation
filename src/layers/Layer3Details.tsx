@@ -20,7 +20,7 @@ const DETAILS = [
 export function Layer3Details({ confirmed, onConfirm }: Layer3DetailsProps) {
   return (
     <div className="layer-details">
-      <ParchmentCard className="layer-details__card" labelledBy="layer-details-title">
+      <ParchmentCard className="layer-details__card" labelledBy="layer-details-title" surface="map">
         <div className="layer-details__badge" aria-hidden="true">
           <SealFace gradientId="seal-badge-gradient" />
         </div>

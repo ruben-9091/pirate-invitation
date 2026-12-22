@@ -1,4 +1,4 @@
-import { EmblemShape } from './Emblem'
+import selloOnePiece from '../assets/sello.png'
 import './SealFace.css'
 
 const WAX_BLOB =
@@ -11,6 +11,7 @@ interface SealFaceProps {
 
 /** Sello de cera redondo con borde ondulado y la calavera pirata en el centro. */
 export function SealFace({ gradientId }: SealFaceProps) {
+  // `gradientId` sigue identificando el degradado de cera de cada sello.
   return (
     <svg className="seal-face" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
       <defs>
@@ -22,10 +23,16 @@ export function SealFace({ gradientId }: SealFaceProps) {
       </defs>
       <path d={WAX_BLOB} fill={`url(#${gradientId})`} />
       <circle cx="50" cy="50" r="37.4" fill="none" stroke="#4d0d0d" strokeOpacity="0.4" strokeWidth="1.2" />
-      <circle cx="50" cy="50" r="34.2" fill="none" stroke="#f3e2bd" strokeOpacity="0.34" strokeWidth="1.3" />
-      <g className="emblem" transform="translate(50 51) scale(1.3) translate(-24 -25)">
-        <EmblemShape />
-      </g>
+      <circle cx="50" cy="50" r="34.2" fill="none" stroke="#f3e2bd" strokeOpacity="0.3" strokeWidth="1.2" />
+      <image
+        className="seal-face__art"
+        href={selloOnePiece}
+        x="15"
+        y="19.5"
+        width="70"
+        height="61"
+        preserveAspectRatio="xMidYMid meet"
+      />
     </svg>
   )
 }

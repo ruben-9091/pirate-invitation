@@ -18,7 +18,7 @@ export function Layer5Confirmed({ record, onBackToLetter, onEdit }: Layer5Confir
 
   return (
     <div className="layer-confirmed">
-      <ParchmentCard className="layer-confirmed__card" labelledBy="layer-confirmed-title">
+      <ParchmentCard className="layer-confirmed__card" labelledBy="layer-confirmed-title" surface="map">
         <div
           className={`layer-confirmed__badge${attending ? '' : ' layer-confirmed__badge--farewell'}`}
           aria-hidden="true"

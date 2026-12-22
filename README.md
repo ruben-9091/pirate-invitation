@@ -98,6 +98,7 @@ Sin `.env.local`, abre `http://localhost:5173/admin`: verás las mismas funcione
 ```text
 public/                 Recursos estáticos (favicon)
 src/
+  assets/               Imágenes: sello de la calavera (PNG transparente) y mapa del tesoro (WebP)
   components/           Piezas reutilizables: mar del sobre, océano WebGL (GradientWaves/OceanBackground), sobre, sello, pergamino, emblema, iconos
   config/event.ts       Datos de la fiesta (único archivo a editar para personalizar)
   layers/               Pantallas de cada capa de la invitación
