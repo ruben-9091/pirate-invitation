@@ -25,11 +25,11 @@ export interface EventConfig {
 }
 
 export const EVENT: EventConfig = {
-  captainName: '[NOMBRE]',
-  age: '[EDAD]',
-  dateLabel: '[FECHA]',
-  timeLabel: '[HORA]',
-  placeLabel: '[LUGAR]',
+  captainName: 'Diego',
+  age: '2 años',
+  dateLabel: '31/12/26',
+  timeLabel: '12:00 A.M',
+  placeLabel: 'Cami de marco',
   startsAt: null,
   durationMinutes: 180,
   address: '',
