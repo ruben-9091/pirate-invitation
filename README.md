@@ -36,7 +36,7 @@ npm run preview # sirve la build de producción
 | Fase | Contenido | Estado |
 | ---- | --------- | ------ |
 | 0 | Repositorio base y limpieza de la plantilla | ✅ |
-| 1 | Capas 1 y 2: sobre, sello y apertura | ⏳ |
+| 1 | Capas 1 y 2: sobre, sello y apertura | ✅ |
 | 2 | Capa 3: detalles de la invitación | ⏳ |
 | 3 | Capas 4 y 5: cuestionario y confirmación | ⏳ |
 | 4 | Supabase y panel de administración | ⏳ |
@@ -45,9 +45,13 @@ npm run preview # sirve la build de producción
 ## Estructura
 
 ```text
-public/            Recursos estáticos (favicon)
-src/               Código de la aplicación
-supabase/          Esquema SQL de la base de datos (fase 4)
+public/                 Recursos estáticos (favicon)
+src/
+  components/           Piezas reutilizables: fondo marino, sobre, sello de cera, pergamino, emblema
+  layers/               Pantallas de cada capa de la invitación
+  pages/                Página de la invitación y su máquina de estados
+  index.css             Paleta, tipografías y estilos base
+supabase/               Esquema SQL de la base de datos (fase 4)
 ```
 
 ## Variables de entorno

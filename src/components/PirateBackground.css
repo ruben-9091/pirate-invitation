@@ -1,0 +1,76 @@
+.sea {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sea__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    90% 55% at 50% 34%,
+    rgba(240, 205, 130, 0.09) 0%,
+    rgba(240, 205, 130, 0) 65%
+  );
+}
+
+.sea__wave {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 200%;
+  height: var(--wave-h);
+  animation: sea-drift var(--wave-d) linear infinite;
+  will-change: transform;
+}
+
+.sea__wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sea__wave--back {
+  --wave-h: 172px;
+  --wave-d: 34s;
+  color: #1a3b58;
+  opacity: 0.85;
+}
+
+.sea__wave--mid {
+  --wave-h: 134px;
+  --wave-d: 25s;
+  color: #132d46;
+  animation-direction: reverse;
+}
+
+.sea__wave--front {
+  --wave-h: 100px;
+  --wave-d: 18s;
+  color: #071625;
+}
+
+@keyframes sea-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .sea__wave--back {
+    --wave-h: 250px;
+  }
+
+  .sea__wave--mid {
+    --wave-h: 195px;
+  }
+
+  .sea__wave--front {
+    --wave-h: 140px;
+  }
+}

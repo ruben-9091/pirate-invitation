@@ -1,0 +1,26 @@
+.emblem {
+  --emblem-ink: #f7ead0;
+  --emblem-cut: #8a1c1b;
+  --emblem-hole: #731615;
+
+  color: var(--emblem-ink);
+  overflow: visible;
+}
+
+.emblem__bones {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+}
+
+.emblem__skull {
+  stroke: var(--emblem-cut);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.emblem__holes {
+  fill: var(--emblem-hole);
+}
