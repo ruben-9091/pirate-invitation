@@ -29,7 +29,7 @@ export const EVENT: EventConfig = {
   age: '2 años',
   dateLabel: '31/12/26',
   timeLabel: '12:00 A.M',
-  placeLabel: 'Cami de marco',
+  placeLabel: 'Cami de marco Nº31',
   startsAt: null,
   durationMinutes: 180,
   address: '',
