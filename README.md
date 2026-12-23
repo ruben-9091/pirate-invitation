@@ -112,6 +112,16 @@ supabase/schema.sql     Tabla, seguridad y funciones de la base de datos
 
 Copia `.env.example` a `.env.local` y rellena `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. Los archivos `.env.local` nunca se suben al repositorio; si no existen, la app usa el modo local.
 
+## Despliegue en Vercel
+
+1. Importa el repositorio en Vercel (framework **Vite**, build `npm run build` y salida `dist`).
+2. En *Settings → Environment Variables*, añade para **Production** (y **Preview** si quieres):
+   - `VITE_SUPABASE_URL=https://<ref>.supabase.co` (sin `/rest/v1/`)
+   - `VITE_SUPABASE_ANON_KEY=<clave anon pública>`
+3. Si las añades después de un despliegue, haz **Redeploy**: las variables solo entran en las builds nuevas.
+4. [`vercel.json`](vercel.json) reescribe cualquier ruta a `index.html` para que `/admin` funcione también al recargar o entrar directamente.
+5. Comprueba que la web publicada guarda las respuestas en Supabase y que `/admin` pide el inicio de sesión. El invitado que haya confirmado antes de configurar las variables habrá guardado su respuesta solo en su navegador y tendrá que volver a enviarla.
+
 ## Licencia
 
 Proyecto personal. Todos los derechos reservados.
